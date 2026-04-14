@@ -1,0 +1,26 @@
+<h2>Wishlist ❤️</h2>
+<div id="wishlist"></div>
+
+<script>
+let list = JSON.parse(localStorage.getItem("wishlist")) || [];
+
+list.forEach(p=>{
+    document.getElementById("wishlist").innerHTML += `
+        <div>${p.name} - ₹${p.price}</div>
+    `;
+});
+
+function addToWishlist(id){
+    let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+
+    let product = products.find(p=>p.id===id);
+
+    if(!wishlist.some(p=>p.id===id)){
+        wishlist.push(product);
+    }
+
+    localStorage.setItem("wishlist", JSON.stringify(wishlist));
+
+    showToast("Added to wishlist ❤️");
+}
+</script>

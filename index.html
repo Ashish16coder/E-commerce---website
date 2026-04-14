@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Store</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<!-- 🔥 NAVBAR -->
+<header>
+    <nav class="navbar">
+    <div class="logo">ShopX</div>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="cart.html">Cart 🛒</a></li>
+        <li><a href="wishlist.html">Wishlist ❤️</a></li>
+        <li><a href="login.html">Login</a></li>
+         <li><a href="payment.html">Payment</a></li>
+    </ul>
+
+    <div class="icons">
+        <span onclick="toggleCart()">🛒</span>
+        <span onclick="toggleDarkMode()">🌙</span>
+        <span class="menu" onclick="toggleMenu()">☰</span>
+    </div>
+</nav>
+
+
+   
+</header>
+
+<!-- 🔥 HERO SECTION -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>Shop Smart, Live Better 🛍️</h1>
+        <p>Discover amazing products at unbeatable prices. Fast delivery, best deals, and premium quality.</p>
+
+        <div class="hero-buttons">
+            <button onclick="window.location.href='products.html'">
+                🛒 Shop Now
+            </button>
+
+            <button onclick="window.location.href='wishlist.html'">
+                ❤️ Wishlist
+            </button>
+        </div>
+    </div>
+
+    <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search products...">
+</div>
+
+    <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=60">
+    </div>
+</section>
+
+<!-- 🔥 SEARCH BAR -->
+<!-- <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search products...">
+</div> -->
+
+<!-- 🔥 PRODUCTS SECTION -->
+<section class="products" id="productList"></section>
+
+<!-- 🔥 FOOTER -->
+<footer class="footer">
+    <p>© 2026 MyStore | All Rights Reserved</p>
+</footer>
+
+
+<input type="text" id="searchBox" placeholder="Search products...">
+<select id="categoryFilter">
+    <option value="all">All</option>
+    <option value="fashion">Fashion</option>
+    <option value="electronics">Electronics</option>
+</select>
+
+<script src="js/products.js"></script>
+<script src="js/main.js"></script>
+
+</body>
+</html>

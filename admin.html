@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Panel</title>
+</head>
+<body>
+
+<h2>Admin Panel 👑</h2>
+
+<input type="text" id="name" placeholder="Product Name">
+<input type="number" id="price" placeholder="Price">
+<input type="text" id="image" placeholder="Image URL">
+
+<button onclick="addProduct()">Add Product</button>
+
+<p id="msg"></p>
+
+<script>
+
+    
+let token = localStorage.getItem("token");
+
+if (!token) {
+    alert("Login required 🔐");
+    window.location.href = "login.html";
+}
+
+async function addProduct(){
+    let token = localStorage.getItem("token");
+
+    if (!token) {
+        alert("Login first 🔐");
+        return;
+    }
+
+    let res = await fetch("http://localhost:5000/api/products", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "authorization": token   // 🔥 YE ADD KIYA
+        },
+        body: JSON.stringify({
+            name: name.value,
+            price: price.value,
+            image: image.value
+        })
+    });
+
+    let data = await res.json();
+    document.getElementById("msg").innerText = data.message;
+}
+
+</script>
+
+</body>
+</html>

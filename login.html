@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<section class="auth-container">
+    <h2>Login 🔐</h2>
+
+    <form id="loginForm">
+        <input type="email" id="email" placeholder="Email" required>
+        <input type="password" id="password" placeholder="Password" required>
+        <button type="submit">Login</button>
+    </form>
+
+    <p id="msg"></p>
+</section>
+
+<script src="js/auth.js"></script>
+<script>
+document.getElementById("loginForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let message = loginUser(
+        email.value,
+        password.value
+    );
+
+    document.getElementById("msg").innerText = message;
+
+    if (message.includes("Successful")) {
+        window.location.href = "index.html";
+    }
+});
+</script>
+
+</body>
+</html>
+</html>

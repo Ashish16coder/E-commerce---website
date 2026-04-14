@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Products</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+    <h1>Products 🛍</h1>
+</header>
+
+<div class="filters">
+    <select id="categoryFilter">
+        <option value="">All</option>
+        <option value="fashion">Fashion</option>
+        <option value="electronics">Electronics</option>
+    </select>
+
+    <select id="sortPrice">
+        <option value="">Sort</option>
+        <option value="low">Low to High</option>
+        <option value="high">High to Low</option>
+    </select>
+</div>
+
+<section class="products" id="productList"></section>
+
+<script src="js/products.js"></script>
+<script>
+const productList = document.getElementById("productList");
+
+function displayProducts(data){
+    productList.innerHTML = "";
+    data.forEach((p,i)=>{
+        productList.innerHTML += `
+            <div class="product-card">
+                <img src="${p.image}">
+                <h3>${p.name}</h3>
+                <p>₹${p.price}</p>
+                <button onclick="viewDetails(${i})">View</button>
+            </div>
+        `;
+    });
+}
+
+function viewDetails(i){
+    localStorage.setItem("selectedProduct", JSON.stringify(products[i]));
+    window.location.href = "product-details.html";
+}
+
+document.getElementById("sortPrice").addEventListener("change",(e)=>{
+    let sorted = [...products];
+    if(e.target.value==="low") sorted.sort((a,b)=>a.price-b.price);
+    if(e.target.value==="high") sorted.sort((a,b)=>b.price-a.price);
+    displayProducts(sorted);
+});
+
+displayProducts(products);
+</script>
+
+</body>
+</html>
